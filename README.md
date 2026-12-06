@@ -267,7 +267,7 @@
 
 ## 코드로 검산하기 (주피터 노트북)
 
-손으로 푼 값을 Python으로 확인하고, 글자와 키를 바꿔 가며 실험하는 노트북이다. 실습지의 ①~⑥ 단계를 같은 순서로 출력한다. 표준 라이브러리만 쓰고, 실행 결과가 저장되어 있어 깃허브에서 그대로 읽을 수도 있다.
+손으로 푼 값을 Python으로 확인하고, 글자와 키를 바꿔 가며 실험하는 노트북이다. 실습지의 ①~⑥ 단계를 같은 순서로 출력한다. 실행 결과가 저장되어 있어 깃허브에서 그대로 읽을 수도 있다.
 
 - **[▶ Colab에서 바로 실행](https://colab.research.google.com/github/JimProKing/asymmetric_encryption_study/blob/main/practice.ipynb)**
 - [깃허브에서 보기](https://github.com/JimProKing/asymmetric_encryption_study/blob/main/practice.ipynb)
@@ -314,4 +314,4 @@
 | [`blog.md`](blog.md) | 블로그 게시용 본문 |
 | `img/` | 이 문서와 블로그 글에 쓰는 실습지 그림 |
 
-다음: 네 모듈을 마쳤다. `00_INDEX.md`로 돌아가 DAY 05(AEAD), DAY 09(하이브리드), DAY 10(서명)을 브라우저 실습으로 이어 간다.
+다음: `05_password_hashing` — 01의 해시를 비밀번호 저장에 쓸 때 생기는 문제와 해법.
