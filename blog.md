@@ -9,7 +9,8 @@ DAY 06의 Python 코드는 `pow(g, a, p)` 한 줄로 공개 값을 만들었다.
 컴퓨터는 쓰지 않는다. 펜과 종이, 그리고 커닝 페이퍼만 있으면 된다. 장난감 크기로 줄였지만 구조는 진짜 알고리즘과 같다. 아래 그림은 실습지를 위에서부터 차례로 자른 것이다. 실습지를 열어 노란 칸을 채우며 따라오면 된다. 정답은 글 맨 아래에 있다.
 
 - **[▶ 브라우저에서 실습지 열기](https://claude.ai/artifact/KLGJtvPq1h1UbLsfCrosp4)** (빈칸에 입력하면 자동 채점)
-- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`): https://github.com/JimProKing/asymmetric_encryption_study
+- **[▶ Colab에서 검산 노트북 실행](https://colab.research.google.com/github/JimProKing/asymmetric_encryption_study/blob/main/practice.ipynb)** (손으로 푼 값을 코드로 확인)
+- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`, 노트북 `practice.ipynb`): https://github.com/JimProKing/asymmetric_encryption_study
 - 책: 《리얼월드 암호학》 5장 키 교환, 6장 비대칭 암호화
 - 소요 시간: 약 60분
 
@@ -102,6 +103,24 @@ DAY 06의 Python 코드는 `pow(g, a, p)` 한 줄로 공개 값을 만들었다.
 ![공정 4-12: n을 소인수분해해 개인 키를 복구한다](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/step_4-12.png)
 
 > **왜:** RSA의 안전성은 n의 소인수분해가 어렵다는 것 하나에 걸려 있다. 그래서 n은 2048비트 이상을 쓴다. 양자 컴퓨터는 이 문제를 빨리 풀 수 있다(DAY 20).
+
+## 코드로 검산하기 (주피터 노트북)
+
+손으로 푼 값을 Python으로 확인하고, 글자와 키를 바꿔 가며 실험하는 노트북이다. 실습지의 ①~⑥ 단계를 같은 순서로 출력한다. 표준 라이브러리만 쓰고, 실행 결과가 저장되어 있어 깃허브에서 그대로 읽을 수도 있다.
+
+- **[▶ Colab에서 바로 실행](https://colab.research.google.com/github/JimProKing/asymmetric_encryption_study/blob/main/practice.ipynb)**
+- [깃허브에서 보기](https://github.com/JimProKing/asymmetric_encryption_study/blob/main/practice.ipynb)
+
+노트북 차례:
+
+- 0. 준비
+- 1. 거듭제곱표와 제곱-곱 (공정 4-1, 4-2)
+- 2. 디피-헬먼 (공정 4-3 ~ 4-5)
+- 3. 중간자 공격 (공정 4-6)
+- 4. RSA (공정 4-7 ~ 4-9)
+- 5. 교과서 RSA 깨기 (공정 4-10 ~ 4-12)
+- 6. 진짜 크기와 비교
+- 7. 직접 해 보기
 
 ## 장난감과 진짜의 차이
 
@@ -260,4 +279,5 @@ DAY 06의 Python 코드는 `pow(g, a, p)` 한 줄로 공개 값을 만들었다.
 ---
 
 - 브라우저 실습지: [실습지 열기](https://claude.ai/artifact/KLGJtvPq1h1UbLsfCrosp4)
-- 실습지와 설명서 원본: https://github.com/JimProKing/asymmetric_encryption_study
+- 검산 노트북: [Colab에서 실행](https://colab.research.google.com/github/JimProKing/asymmetric_encryption_study/blob/main/practice.ipynb)
+- 실습지, 설명서, 노트북 원본: https://github.com/JimProKing/asymmetric_encryption_study
