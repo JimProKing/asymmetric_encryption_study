@@ -9,17 +9,17 @@ DAY 06의 Python 코드는 `pow(g, a, p)` 한 줄로 공개 값을 만들었다.
 컴퓨터는 쓰지 않는다. 펜과 종이, 그리고 커닝 페이퍼만 있으면 된다. 장난감 크기로 줄였지만 구조는 진짜 알고리즘과 같다. 아래 그림은 실습지를 위에서부터 차례로 자른 것이다. 실습지를 열어 노란 칸을 채우며 따라오면 된다. 정답은 글 맨 아래에 있다.
 
 - **[▶ 브라우저에서 실습지 열기](https://claude.ai/artifact/KLGJtvPq1h1UbLsfCrosp4)** (빈칸에 입력하면 자동 채점)
-- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`): https://github.com/JimProKing/04_asymmetric_encryption
+- 깃허브 레포 (인쇄용 `worksheet.html`, 설명서 `guide.md`): https://github.com/JimProKing/asymmetric_encryption_study
 - 책: 《리얼월드 암호학》 5장 키 교환, 6장 비대칭 암호화
 - 소요 시간: 약 60분
 
-![비대칭 암호화와 키 교환 실습지 표제](https://raw.githubusercontent.com/JimProKing/04_asymmetric_encryption/main/img/title.png)
+![비대칭 암호화와 키 교환 실습지 표제](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/title.png)
 
 ## 커닝 페이퍼
 
 계산하는 내내 펴 두는 표다. 실습지 맨 위에 있다.
 
-![커닝 페이퍼: 표기 규칙과 참고표](https://raw.githubusercontent.com/JimProKing/04_asymmetric_encryption/main/img/cheatsheet.png)
+![커닝 페이퍼: 표기 규칙과 참고표](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/cheatsheet.png)
 
 ## Part A. 거듭제곱의 나머지
 
@@ -27,13 +27,13 @@ DAY 06의 Python 코드는 `pow(g, a, p)` 한 줄로 공개 값을 만들었다.
 
 ### 4-1. 5의 거듭제곱표를 만든다 (mod 23) `[직접 조작]`
 
-![공정 4-1: 5의 거듭제곱표를 만든다 (mod 23)](https://raw.githubusercontent.com/JimProKing/04_asymmetric_encryption/main/img/step_4-1.png)
+![공정 4-1: 5의 거듭제곱표를 만든다 (mod 23)](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/step_4-1.png)
 
 > **왜:** 앞으로 가기(지수 → 값)는 곱셈 몇 번이다. 거꾸로 가기(값 → 지수)는 표를 뒤지는 수밖에 없다. 이것이 이산 로그 문제다.
 
 ### 4-2. 제곱-곱 방법으로 19^6 mod 23을 구한다 `[직접 조작]`
 
-![공정 4-2: 제곱-곱 방법으로 19^6 mod 23을 구한다](https://raw.githubusercontent.com/JimProKing/04_asymmetric_encryption/main/img/step_4-2.png)
+![공정 4-2: 제곱-곱 방법으로 19^6 mod 23을 구한다](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/step_4-2.png)
 
 > **왜:** 지수를 2진수로 쪼개 제곱을 재활용한다. 2048비트 지수도 곱셈 몇천 번이면 된다.
 
@@ -43,23 +43,23 @@ DAY 06의 Python 코드는 `pow(g, a, p)` 한 줄로 공개 값을 만들었다.
 
 ### 4-3. 공개 값을 만들어 교환한다 `[직접 조작]`
 
-![공정 4-3: 공개 값을 만들어 교환한다](https://raw.githubusercontent.com/JimProKing/04_asymmetric_encryption/main/img/step_4-3.png)
+![공정 4-3: 공개 값을 만들어 교환한다](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/step_4-3.png)
 
 ### 4-4. 각자 공유 비밀을 계산한다 `[직접 조작]`
 
-![공정 4-4: 각자 공유 비밀을 계산한다](https://raw.githubusercontent.com/JimProKing/04_asymmetric_encryption/main/img/step_4-4.png)
+![공정 4-4: 각자 공유 비밀을 계산한다](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/step_4-4.png)
 
 > **왜:** (5^15)^6 = (5^6)^15 = 5^90. 거듭제곱의 순서를 바꿔도 결과가 같다는 것이 전부다.
 
 ### 4-5. 도청자 Eve가 되어 비밀을 훔친다 `[공격자 역할]`
 
-![공정 4-5: 도청자 Eve가 되어 비밀을 훔친다](https://raw.githubusercontent.com/JimProKing/04_asymmetric_encryption/main/img/step_4-5.png)
+![공정 4-5: 도청자 Eve가 되어 비밀을 훔친다](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/step_4-5.png)
 
 > **왜:** p가 23이라 표가 22칸뿐이어서 가능했다. 실제 p는 2048비트, 표의 칸 수가 2^2048개다. 표를 만들 수 없다는 것이 디피-헬먼의 안전성이다.
 
 ### 4-6. 중간자 Mallory가 되어 끼어든다 `[공격자 역할]`
 
-![공정 4-6: 중간자 Mallory가 되어 끼어든다](https://raw.githubusercontent.com/JimProKing/04_asymmetric_encryption/main/img/step_4-6.png)
+![공정 4-6: 중간자 Mallory가 되어 끼어든다](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/step_4-6.png)
 
 > **왜:** 키 교환은 엿듣기만 하는 공격자를 막는다. 값을 바꿔치기하는 공격자를 막으려면 공개 값이 진짜 상대의 것인지 서명이나 인증서로 확인해야 한다(DAY 07, DAY 10).
 
@@ -69,17 +69,17 @@ DAY 06의 Python 코드는 `pow(g, a, p)` 한 줄로 공개 값을 만들었다.
 
 ### 4-7. 키 쌍을 만든다 `[직접 조작]`
 
-![공정 4-7: 키 쌍을 만든다](https://raw.githubusercontent.com/JimProKing/04_asymmetric_encryption/main/img/step_4-7.png)
+![공정 4-7: 키 쌍을 만든다](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/step_4-7.png)
 
 > **왜:** n과 e는 누구에게나 준다. d를 구하려면 φ가 필요하고, φ를 구하려면 n의 소인수 p, q가 필요하다.
 
 ### 4-8. 공개 키로 암호화한다 `[직접 조작]`
 
-![공정 4-8: 공개 키로 암호화한다](https://raw.githubusercontent.com/JimProKing/04_asymmetric_encryption/main/img/step_4-8.png)
+![공정 4-8: 공개 키로 암호화한다](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/step_4-8.png)
 
 ### 4-9. 개인 키로 복호화한다 `[직접 조작]`
 
-![공정 4-9: 개인 키로 복호화한다](https://raw.githubusercontent.com/JimProKing/04_asymmetric_encryption/main/img/step_4-9.png)
+![공정 4-9: 개인 키로 복호화한다](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/step_4-9.png)
 
 ## Part D. 교과서 RSA를 깬다
 
@@ -87,19 +87,19 @@ DAY 06의 Python 코드는 `pow(g, a, p)` 한 줄로 공개 값을 만들었다.
 
 ### 4-10. 추측을 확인한다 (결정적 암호화) `[공격자 역할]`
 
-![공정 4-10: 추측을 확인한다 (결정적 암호화)](https://raw.githubusercontent.com/JimProKing/04_asymmetric_encryption/main/img/step_4-10.png)
+![공정 4-10: 추측을 확인한다 (결정적 암호화)](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/step_4-10.png)
 
 > **왜:** 같은 평문은 항상 같은 암호문이 된다. 후보가 적으면 전부 암호화해 비교하면 된다. 실제 RSA-OAEP는 매번 다른 무작위 패딩을 섞어 이것을 막는다.
 
 ### 4-11. 암호문을 고쳐 평문을 두 배로 만든다 (가단성) `[공격자 역할]`
 
-![공정 4-11: 암호문을 고쳐 평문을 두 배로 만든다 (가단성)](https://raw.githubusercontent.com/JimProKing/04_asymmetric_encryption/main/img/step_4-11.png)
+![공정 4-11: 암호문을 고쳐 평문을 두 배로 만든다 (가단성)](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/step_4-11.png)
 
 > **왜:** (m × 2)^e = m^e × 2^e. 암호문의 곱셈이 평문의 곱셈으로 이어진다. 금액이라면 두 배가 된다.
 
 ### 4-12. n을 소인수분해해 개인 키를 복구한다 `[공격자 역할]`
 
-![공정 4-12: n을 소인수분해해 개인 키를 복구한다](https://raw.githubusercontent.com/JimProKing/04_asymmetric_encryption/main/img/step_4-12.png)
+![공정 4-12: n을 소인수분해해 개인 키를 복구한다](https://raw.githubusercontent.com/JimProKing/asymmetric_encryption_study/main/img/step_4-12.png)
 
 > **왜:** RSA의 안전성은 n의 소인수분해가 어렵다는 것 하나에 걸려 있다. 그래서 n은 2048비트 이상을 쓴다. 양자 컴퓨터는 이 문제를 빨리 풀 수 있다(DAY 20).
 
@@ -260,4 +260,4 @@ DAY 06의 Python 코드는 `pow(g, a, p)` 한 줄로 공개 값을 만들었다.
 ---
 
 - 브라우저 실습지: [실습지 열기](https://claude.ai/artifact/KLGJtvPq1h1UbLsfCrosp4)
-- 실습지와 설명서 원본: https://github.com/JimProKing/04_asymmetric_encryption
+- 실습지와 설명서 원본: https://github.com/JimProKing/asymmetric_encryption_study
